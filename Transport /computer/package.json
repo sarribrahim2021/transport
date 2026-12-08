@@ -1,0 +1,16 @@
+{
+  "name": "ride-gambia-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local demo ride-booking app for The Gambia",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "nodemailer": "^10.6.3"
+  }
+}

@@ -1,0 +1,386 @@
+.tracking-shell {
+  padding-bottom: 32px;
+}
+
+.tracking-main {
+  width: min(100% - 32px, 840px);
+  margin: 0 auto;
+  padding: 28px 0;
+}
+
+.tracking-heading {
+  margin: 0 0 18px;
+}
+
+.tracking-heading .eyebrow {
+  margin: 0 0 8px;
+  color: var(--purple);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+.tracking-heading h2 {
+  margin: 0;
+  font-size: clamp(24px, 5vw, 34px);
+  letter-spacing: -0.035em;
+}
+
+.tracking-heading > p:last-child {
+  margin: 8px 0 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.tracking-card {
+  margin-top: 16px;
+  padding: clamp(17px, 4vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: 0 10px 32px rgba(27, 54, 46, 0.06);
+}
+
+.tracking-status-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.tracking-status-row strong {
+  display: block;
+  font-size: 16px;
+}
+
+.tracking-status-row p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.search-pulse {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 auto;
+  margin-top: 3px;
+  border-radius: 50%;
+  background: #e6a735;
+  box-shadow: 0 0 0 5px #fff3da;
+}
+
+.search-pulse.searching {
+  animation: search-pulse 1.5s ease-out infinite;
+}
+
+.search-pulse.confirmed {
+  background: #16866f;
+  box-shadow: 0 0 0 5px #e4f3ef;
+}
+
+@keyframes search-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(230, 167, 53, 0.36); }
+  100% { box-shadow: 0 0 0 10px rgba(230, 167, 53, 0); }
+}
+
+.tracking-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 23px 0 15px;
+  padding: 0;
+  list-style: none;
+}
+
+.tracking-steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: #858991;
+  font-size: 11px;
+}
+
+.tracking-steps li span {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #dfe9e5;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.tracking-steps li strong {
+  overflow: hidden;
+  font-weight: 650;
+  text-overflow: ellipsis;
+}
+
+.tracking-steps li.done {
+  color: var(--purple);
+}
+
+.tracking-steps li.done span,
+.tracking-steps li.current span {
+  border-color: var(--purple);
+  color: #fff;
+  background: var(--purple);
+}
+
+.tracking-steps li.current {
+  color: var(--ink);
+}
+
+.tracking-map-status {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.tracking-map {
+  height: clamp(290px, 48vh, 470px);
+  margin-top: 0;
+}
+
+.tracking-error {
+  margin: 12px 0;
+  color: #9c3d35;
+  font-size: 13px;
+}
+
+.trip-summary .section-heading {
+  align-items: flex-start;
+}
+
+.trip-summary h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.trip-summary .section-heading p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.tracking-badge {
+  flex: 0 0 auto;
+  padding: 7px 10px;
+  border-radius: 999px;
+  color: var(--purple);
+  background: var(--purple-light);
+  font-size: 10px;
+  font-weight: 750;
+  text-transform: capitalize;
+}
+
+.trip-route {
+  display: grid;
+  gap: 13px;
+  margin-top: 20px;
+}
+
+.trip-route p {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.route-point {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 auto;
+  border: 2px solid #16866f;
+  border-radius: 50%;
+}
+
+.destination-point {
+  border-color: #db7a42;
+  border-radius: 2px;
+}
+
+.trip-meta {
+  margin: 17px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.driver-details {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.driver-details h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.driver-details p {
+  margin: 6px 0 0;
+  color: #4e5357;
+  font-size: 13px;
+}
+
+.driver-location-status {
+  color: var(--purple) !important;
+}
+
+.rider-sharing {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid #cfe5de;
+  border-radius: 14px;
+  background: #f3faf7;
+}
+
+.rider-sharing h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.rider-sharing > p {
+  margin: 7px 0 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.rider-sharing .primary-button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 9px;
+  color: #fff;
+  background: var(--purple);
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.rider-sharing .primary-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.rider-sharing .rider-sharing-status {
+  margin-bottom: 0;
+  color: var(--purple);
+}
+
+.tracking-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.tracking-actions .secondary-button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  background: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.tracking-actions .secondary-button:hover {
+  border-color: var(--purple);
+  color: var(--purple);
+  background: var(--purple-light);
+}
+
+.tracking-actions .text-button {
+  font-size: 12px;
+}
+
+.tracking-marker {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 3px solid #fff;
+  border-radius: 50% 50% 50% 5px;
+  box-shadow: 0 3px 12px rgba(16, 40, 35, 0.3);
+  transform: rotate(-45deg);
+}
+
+.tracking-marker::after {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  content: "";
+}
+
+.tracking-marker.pickup {
+  background: #138575;
+}
+
+.tracking-marker.destination {
+  background: #dd7d42;
+}
+
+.tracking-marker.driver {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #234f97;
+  transform: none;
+}
+
+.tracking-marker.rider {
+  width: 34px;
+  height: 34px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #244a9a;
+  transform: none;
+}
+
+@media (max-width: 540px) {
+  .tracking-main {
+    width: min(100% - 22px, 840px);
+    padding-top: 20px;
+  }
+
+  .tracking-steps {
+    gap: 4px;
+  }
+
+  .tracking-steps li {
+    gap: 5px;
+    font-size: 9px;
+  }
+
+  .tracking-steps li span {
+    width: 23px;
+    height: 23px;
+  }
+
+  .tracking-actions {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-pulse.searching {
+    animation: none;
+  }
+}

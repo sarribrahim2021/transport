@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b7567" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>Driver portal · Ride Gambia</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/ride-gambia-car-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/ride-gambia-car-apple-touch.png" />
+    <link rel="stylesheet" href="/pwa.css" />
+    <script src="/pwa.js" defer></script>
+    <link rel="stylesheet" href="/auth.css" />
+    <script src="/driver.js" defer></script>
+  </head>
+  <body>
+    <div class="dashboard-shell">
+      <header class="dashboard-header">
+        <a class="auth-brand" href="/" aria-label="Ride Gambia home"><img src="/icons/ride-gambia-car-192.png" alt="" /></a>
+        <div class="dashboard-heading">
+          <h1 id="driver-heading">Driver portal</h1>
+          <p id="driver-availability-copy">Complete photo verification before going online</p>
+        </div>
+        <button class="secondary-button" id="notification-button" type="button">Enable alerts</button>
+        <button class="secondary-button" id="driver-logout" type="button">Sign out</button>
+      </header>
+      <main class="dashboard-main">
+        <p class="form-message" id="driver-message" role="status" aria-live="polite"></p>
+        <section class="dashboard-card" id="driver-verification-section" aria-labelledby="driver-verification-heading" hidden>
+          <div class="section-title">
+            <h2 id="driver-verification-heading">Driver photo verification</h2>
+            <p id="driver-verification-status"></p>
+          </div>
+          <p class="verification-notice">
+            Upload a clear, recent, single-person profile photo, then capture a live selfie. An admin will compare them manually.
+            This demo does not use automated facial recognition, verify government ID, or detect spoofing.
+            Your live capture is kept only until an admin makes a decision; your approved profile photo is retained for admin records.
+          </p>
+          <form id="driver-verification-form" class="verification-form" hidden>
+            <label>
+              <span>Profile photo (JPEG, PNG, or WebP; up to 10 MB)</span>
+              <input id="driver-profile-photo" type="file" accept="image/jpeg,image/png,image/webp" required />
+            </label>
+            <img class="verification-preview" id="driver-profile-preview" alt="Profile photo preview" hidden />
+            <div class="camera-controls">
+              <button class="secondary-button" id="start-driver-camera" type="button">Start camera</button>
+              <button class="secondary-button" id="capture-driver-selfie" type="button" disabled>Capture live selfie</button>
+            </div>
+            <video class="verification-camera" id="driver-camera" autoplay muted playsinline hidden></video>
+            <img class="verification-preview" id="driver-selfie-preview" alt="Captured live selfie preview" hidden />
+            <label class="verification-consent">
+              <input id="driver-verification-consent" type="checkbox" required />
+              <span>I consent to temporary storage of this live capture for manual review and understand it will be deleted after the admin decides.</span>
+            </label>
+            <button class="primary-button" id="submit-driver-verification" type="submit" disabled>Submit for admin review</button>
+          </form>
+        </section>
+        <div id="driver-workspace" hidden>
+          <section class="dashboard-card" aria-labelledby="driver-availability-heading">
+            <div class="section-title">
+              <h2 id="driver-availability-heading">Driver availability</h2>
+              <p id="driver-availability-status" role="status" aria-live="polite">
+                You are offline. Go online when you are ready to receive nearby ride requests.
+              </p>
+            </div>
+            <button class="primary-button" id="driver-availability-toggle" type="button">Go online</button>
+          </section>
+          <section class="dashboard-card">
+            <div class="section-title">
+              <h2>Active nearby ride requests</h2>
+              <p id="location-status">Go online to share your location and receive nearby ride requests.</p>
+            </div>
+            <div class="booking-list" id="driver-offers"></div>
+          </section>
+          <section class="dashboard-card">
+            <div class="section-title">
+              <h2>Your trips</h2>
+              <p>Trip details and rider contact are shown only after a trip is assigned to you.</p>
+            </div>
+            <div class="booking-list" id="driver-trips"></div>
+          </section>
+          <section class="dashboard-card" aria-labelledby="driver-history-heading">
+            <div class="section-title">
+              <div>
+                <h2 id="driver-history-heading">Trip history and earnings</h2>
+                <p>Recorded driver share reflects completed trips and is not a payout confirmation.</p>
+              </div>
+            </div>
+            <div class="driver-earnings-metrics" id="driver-earnings-metrics" aria-live="polite"></div>
+            <div class="booking-list" id="driver-history"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

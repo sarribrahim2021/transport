@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b7567" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>Account dashboard · Ride Gambia</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/ride-gambia-car-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/ride-gambia-car-apple-touch.png" />
+    <link rel="stylesheet" href="/pwa.css" />
+    <script src="/pwa.js" defer></script>
+    <link rel="stylesheet" href="/auth.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css"
+      integrity="sha384-Nq6PQ+9vJPvw7U/VfDELyrWoGQMsy0gi6QShhaSrGzkpF5KkM40csg2leky+YMTd"
+      crossorigin=""
+    />
+    <script
+      src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js"
+      integrity="sha384-/L1njH4bbgNt9Uk3HwJ272N9fxJzRBQCxhtwGkZiqgl+Nxpq2ETUNZhNMNV1RgyW"
+      crossorigin=""
+      defer
+    ></script>
+    <script src="/dashboard.js" defer></script>
+  </head>
+  <body>
+    <div class="dashboard-shell">
+      <header class="dashboard-header">
+        <a class="auth-brand" href="/" aria-label="Ride Gambia home"><img src="/icons/ride-gambia-car-192.png" alt="" /></a>
+        <div class="dashboard-heading">
+          <h1 id="dashboard-title">Account dashboard</h1>
+          <p id="dashboard-role">Loading account…</p>
+        </div>
+        <a class="secondary-button" href="/c.html">Book a ride</a>
+        <button class="secondary-button" id="logout-button" type="button">Sign out</button>
+      </header>
+
+      <main class="dashboard-main">
+        <p class="form-message" id="page-message" role="status" aria-live="polite"></p>
+        <section class="dashboard-card" aria-labelledby="profile-heading">
+          <div class="section-title">
+            <div>
+              <h2 id="profile-heading">Your profile</h2>
+              <p>Update your contact and role-specific details.</p>
+            </div>
+          </div>
+          <form id="profile-form" class="form-grid">
+            <label>
+              <span>Full name</span>
+              <input name="name" maxlength="80" required />
+            </label>
+            <label>
+              <span>Email address</span>
+              <input name="email" type="email" readonly />
+            </label>
+            <label>
+              <span>Phone number</span>
+              <input name="phone" type="tel" maxlength="24" required />
+            </label>
+            <label>
+              <span>Emergency contact name</span>
+              <input name="emergencyContactName" maxlength="80" />
+            </label>
+            <label>
+              <span>Emergency contact phone</span>
+              <input name="emergencyContactPhone" type="tel" maxlength="24" />
+            </label>
+            <div class="role-fields" id="profile-driver-fields" hidden>
+              <label>
+                <span>Vehicle type</span>
+                <input name="vehicleType" maxlength="80" />
+              </label>
+              <label>
+                <span>Vehicle registration</span>
+                <input name="vehicleRegistration" maxlength="32" />
+              </label>
+              <label>
+                <span>Driver licence number</span>
+                <input name="driverLicenseNumber" maxlength="80" />
+              </label>
+            </div>
+            <button class="primary-button form-submit" type="submit">Save profile</button>
+          </form>
+        </section>
+
+        <section class="dashboard-card" aria-labelledby="password-heading">
+          <div class="section-title">
+            <div>
+              <h2 id="password-heading">Change password</h2>
+              <p>Use at least 12 characters. You’ll need to sign in again after changing it.</p>
+            </div>
+          </div>
+          <form id="password-form" class="form-grid">
+            <label>
+              <span>Current password</span>
+              <input name="currentPassword" type="password" autocomplete="current-password" maxlength="128" required />
+            </label>
+            <label>
+              <span>New password</span>
+              <input name="newPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128" required />
+            </label>
+            <button class="primary-button form-submit" type="submit">Update password</button>
+          </form>
+        </section>
+
+        <section class="dashboard-card" id="personal-bookings-section" aria-labelledby="personal-bookings-heading">
+          <div class="section-title">
+            <div>
+              <h2 id="personal-bookings-heading">Your bookings</h2>
+              <p id="personal-bookings-caption">Bookings linked to your account.</p>
+            </div>
+          </div>
+          <div class="booking-list" id="personal-bookings"></div>
+        </section>
+
+        <section class="dashboard-card" id="admin-section" aria-labelledby="admin-heading" hidden>
+          <div class="section-title">
+            <div>
+              <h2 id="admin-heading">Admin dashboard</h2>
+              <p>Live operations update while this page is open. Sensitive rider and driver details remain admin-only.</p>
+            </div>
+          </div>
+          <div class="admin-metrics" id="admin-metrics" aria-live="polite"></div>
+          <section class="admin-live-panel" aria-labelledby="admin-live-heading">
+            <div class="admin-live-header">
+              <div>
+                <h3 id="admin-live-heading">Live operations map</h3>
+                <p>Approved drivers appear while sharing GPS; locations may be approximate. Rider markers show booked pickup and destination points, not continuous rider tracking.</p>
+              </div>
+              <p class="admin-live-status" id="admin-live-status" role="status" aria-live="polite">Waiting for live data…</p>
+            </div>
+            <div class="admin-live-map" id="admin-live-map" aria-label="Map of recent driver locations and active ride pickup and destination points"></div>
+            <div class="admin-live-legend" aria-hidden="true">
+              <span><i class="admin-map-key driver"></i>Driver sharing location</span>
+              <span><i class="admin-map-key pickup"></i>Active ride pickup</span>
+              <span><i class="admin-map-key destination"></i>Active ride destination</span>
+            </div>
+          </section>
+
+          <details class="admin-tools" open>
+            <summary>Create rider or driver account</summary>
+            <p class="verification-admin-note">Drivers must submit a profile photo and live selfie, then wait for a manual admin review before they can receive offers or share their location.</p>
+            <form id="create-user-form" class="form-grid">
+              <label>
+                <span>Account role</span>
+                <select name="role" id="new-user-role">
+                  <option value="rider">Rider</option>
+                  <option value="driver">Driver</option>
+                </select>
+              </label>
+              <label>
+                <span>Full name</span>
+                <input name="name" maxlength="80" required />
+              </label>
+              <label>
+                <span>Email address</span>
+                <input name="email" type="email" maxlength="254" required />
+              </label>
+              <label>
+                <span>Phone number</span>
+                <input name="phone" type="tel" maxlength="24" required />
+              </label>
+              <label>
+                <span>Initial password</span>
+                <input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required />
+              </label>
+              <label>
+                <span>Emergency contact name</span>
+                <input name="emergencyContactName" maxlength="80" />
+              </label>
+              <label>
+                <span>Emergency contact phone</span>
+                <input name="emergencyContactPhone" type="tel" maxlength="24" />
+              </label>
+              <div class="role-fields" id="new-user-driver-fields" hidden>
+                <label>
+                  <span>Vehicle type</span>
+                  <input name="vehicleType" maxlength="80" />
+                </label>
+                <label>
+                  <span>Vehicle registration</span>
+                  <input name="vehicleRegistration" maxlength="32" />
+                </label>
+                <label>
+                  <span>Driver licence number</span>
+                  <input name="driverLicenseNumber" maxlength="80" />
+                </label>
+              </div>
+              <button class="primary-button form-submit" type="submit">Create account</button>
+            </form>
+          </details>
+
+          <div class="admin-section">
+            <h3>Accounts</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Name / role</th><th>Email</th><th>Phone</th><th>Additional details</th></tr></thead>
+                <tbody id="admin-users"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="admin-section">
+            <h3>All bookings</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Trip</th><th>Rider / emergency contact</th><th>Distance / fare</th><th>Driver</th><th>Assign</th></tr></thead>
+                <tbody id="admin-bookings"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

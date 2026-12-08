@@ -1,0 +1,76 @@
+.pwa-install-prompt {
+  position: fixed;
+  z-index: 10000;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: max(16px, env(safe-area-inset-left));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  width: min(620px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 14px 16px;
+  border: 1px solid #dfe9e5;
+  border-radius: 16px;
+  color: #17191f;
+  background: #fff;
+  box-shadow: 0 12px 36px rgba(27, 29, 39, 0.18);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.pwa-install-prompt[hidden] {
+  display: none;
+}
+
+.pwa-install-booking-page {
+  bottom: calc(132px + env(safe-area-inset-bottom));
+}
+
+.pwa-install-welcome-page {
+  top: max(16px, env(safe-area-inset-top));
+  bottom: auto;
+}
+
+.pwa-install-copy {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.pwa-install-prompt button {
+  min-height: 42px;
+  padding: 9px 13px;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.pwa-install-action {
+  color: #fff;
+  background: #0b7567;
+  font-weight: 700;
+}
+
+.pwa-install-dismiss {
+  color: #4d5552;
+  background: #eef4f2;
+}
+
+.pwa-install-prompt button:focus-visible {
+  outline: 3px solid rgba(11, 117, 103, 0.35);
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .pwa-install-prompt {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .pwa-install-copy {
+    grid-column: 1 / -1;
+  }
+}
